@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para o amor da minha vida ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #12000a, #3b071c, #18000d);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Fundo com corações */
+        .heart {
+            position: fixed;
+            color: rgba(255, 70, 130, 0.25);
+            font-size: 25px;
+            animation: subir 8s linear infinite;
+            bottom: -50px;
+            z-index: 0;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 1s; }
+        .heart:nth-child(2) { left: 25%; animation-delay: 4s; font-size: 18px; }
+        .heart:nth-child(3) { left: 45%; animation-delay: 2s; font-size: 35px; }
+        .heart:nth-child(4) { left: 65%; animation-delay: 5s; }
+        .heart:nth-child(5) { left: 82%; animation-delay: 3s; font-size: 20px; }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Conteúdo */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+            padding: 25px 18px;
+        }
+
+        /* Tela inicial */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .heart-big {
+            font-size: 75px;
+            animation: pulsar 1.5s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 50, 100, 0.7));
+        }
+
+        @keyframes pulsar {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 9vw, 72px);
+            margin: 20px 0 15px;
+            background: linear-gradient(90deg, #fff, #ff77a8, #fff);
+            background-size: 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: brilho 3s infinite;
+        }
+
+        @keyframes brilho {
+            0% {
+                background-position: 0%;
+            }
+
+            50% {
+                background-position: 100%;
+            }
+
+            100% {
+                background-position: 0%;
+            }
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.6;
+            color: #ffd9e5;
+            max-width: 650px;
+        }
+
+        .botao {
+            margin-top: 35px;
+            padding: 15px 28px;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff2368, #ff6b9d);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 0 25px rgba(255, 40, 100, 0.4);
+            transition: 0.3s;
+        }
+
+        .botao:hover {
+            transform: scale(1.07);
+            box-shadow: 0 0 35px rgba(255, 40, 100, 0.7);
+        }
+
+        /* Cards */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 35px;
+            color: #ff9cbb;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 150, 180, 0.2);
+            border-radius: 25px;
+            padding: 30px 24px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .card h3 {
+            color: #ff7fa9;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #ffe8ef;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* Frase especial */
+        .frase {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .frase p {
+            font-size: clamp(25px, 5vw, 40px);
+            font-weight: bold;
+            line-height: 1.4;
+            color: white;
+        }
+
+        .frase span {
+            color: #ff6797;
+        }
+
+        /* Carta */
+        .carta {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 70, 120, 0.15),
+                rgba(255, 255, 255, 0.05)
+            );
+            border-radius: 30px;
+            padding: 35px 25px;
+            border: 1px solid rgba(255, 120, 160, 0.3);
+            box-shadow: 0 0 40px rgba(255, 30, 100, 0.1);
+        }
+
+        .carta p {
+            color: #ffeaf1;
+            font-size: 18px;
+            line-height: 2;
+            text-align: center;
+        }
+
+        .assinatura {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 23px;
+            color: #ff86aa;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #ffb5ca;
+            font-size: 14px;
+        }
+
+        /* Celular */
+        @media (max-width: 600px) {
+
+            .container {
+                padding: 15px;
+            }
+
+            .hero {
+                padding: 15px;
+            }
+
+            .heart-big {
+                font-size: 60px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .section {
+                padding: 45px 0;
+            }
+
+            .section h2 {
+                font-size: 29px;
+            }
+
+            .card {
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+
+            .card h3 {
+                font-size: 21px;
+            }
+
+            .card p {
+                font-size: 16px;
+            }
+
+            .carta {
+                padding: 28px 20px;
+            }
+
+            .carta p {
+                font-size: 16px;
+                line-height: 1.8;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Corações no fundo -->
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+
+    <main class="container">
+
+        <!-- INÍCIO -->
+        <section class="hero">
+
+            <div class="heart-big">❤️</div>
+
+            <h1>Para o amor da minha vida</h1>
+
+            <p>
+                Fiz esse pequeno sitezinho  especialmente para você,
+                porque algumas coisas são difíceis de explicar apenas
+                com palavras... mas eu quero tentar.
+            </p>
+
+            <a href="#mensagem" class="botao">
+                Clique aqui, meu amor ❤️
+            </a>
+
+        </section>
+
+
+        <!-- MENSAGEM -->
+        <section class="section" id="mensagem">
+
+            <h2>O que você significa para mim</h2>
+
+            <div class="card">
+
+                <h3>❤️ Eu te amo Minha Pititica!</h3>
+
+                <p>
+                    Eu quero que você saiba que eu te amo muito.
+                    Talvez eu nem consiga demonstrar todos os dias
+                    exatamente o tamanho desse amor, mas ele está aqui,
+                    em cada pensamento, em cada preocupação e em cada
+                    momento que eu penso em você.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>✨ Eu admiro você Meu Amor!</h3>
+
+                <p>
+                    Eu admiro muito a pessoa que você é. Admiro seu jeito,
+                    sua personalidade, sua força e a maneira como você
+                    consegue ser especial simplesmente sendo você mesma.
+                    Tenho muito orgulho de ter você ao meu lado.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>😍 Sua beleza</h3>
+
+                <p>
+                    E preciso falar também da sua beleza.
+                    Você é linda de um jeito que vai muito além da aparência.
+                    Seu sorriso, seu olhar, seu jeito de falar e até as
+                    pequenas coisas que você talvez nem perceba fazem
+                    você ser extremamente especial para mim.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MOMENTOS -->
+        <section class="section">
+
+            <h2>Nossos momentos ❤️</h2>
+
+            <div class="card">
+
+                <p>
+                    Uma das coisas que eu mais amo são os nossos momentos
+                    juntos. Cada conversa, cada risada, cada abraço,
+                    cada brincadeira e até aqueles momentos simples
+                    que talvez pareçam pequenos acabam se tornando
+                    lembranças incríveis para mim.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <p>
+                    Eu gosto de estar com você. Gosto de conversar com você,
+                    de rir com você e simplesmente de poder compartilhar
+                    um pouco da minha vida ao seu lado.
+                    São esses momentos que fazem tudo ficar ainda mais especial.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FRASE -->
+        <section class="frase">
+
+            <p>
+                "Entre tantas pessoas no mundo,
+                <span>eu escolheria você novamente.</span>" ❤️
+            </p>
+
+        </section>
+
+
+        <!-- CARTA -->
+        <section class="section">
+
+            <h2>Uma pequena carta para você 💌</h2>
+
+            <div class="carta">
+
+                <p>
+                    Meu amor, eu só queria deixar registrado o quanto
+                    você é importante para mim.
+                    <br><br>
+
+                    Eu amo você demais e sou muito feliz por poder viver
+                    momentos incríveis ao seu lado. Espero que você nunca
+                    se esqueça do quanto é especial, linda e admirável.
+                    <br><br>
+
+                    Quero continuar criando memórias com você, vivendo
+                    momentos que daqui a alguns anos nós possamos lembrar
+                    e sorrir juntos e me desculpe por qualquer coisa errada que eu fiz que te magoou.
+
+                    <br><br>
+
+                    Obrigado por existir e por fazer parte da minha vida.
+                    Eu te amo mais do que consigo colocar em palavras.
+                    ❤️
+                </p>
+
+                <div class="assinatura">
+                    Com todo meu amor Michell. ❤️
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL -->
+        <section class="frase">
+
+            <p>
+                Eu amo você.<br>
+                <span>Hoje, amanhã e todos os dias. ❤️</span>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Feito com muito amor especialmente para você ❤️
+    </footer>
+
+</body>
+</html>
